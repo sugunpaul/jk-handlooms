@@ -6,6 +6,7 @@ import { ChevronDown, Heart, Menu, Search, ShoppingBag, UserRound, X } from "luc
 import { Suspense, useEffect, useRef, useState } from "react";
 import { BrandMark } from "./BrandMark";
 import { useStore } from "@/lib/store";
+import { hidesChrome } from "@/lib/chrome";
 import { SearchOverlay } from "./SearchOverlay";
 
 const primaryLinks = [
@@ -38,7 +39,9 @@ export function Header() {
 }
 
 function HeaderWithPath() {
-  return <HeaderInner path={usePathname()} />;
+  const path = usePathname();
+  if (hidesChrome(path)) return null;
+  return <HeaderInner path={path} />;
 }
 
 function HeaderInner({ path }: { path: string | null }) {

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Header } from "@/components/store/Header";
 import { Footer } from "@/components/store/Footer";
+import { FooterGate } from "@/components/store/FooterGate";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
 import { StoreProvider } from "@/lib/store";
@@ -43,7 +44,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <StoreProvider>
             <Header />
             {children}
-            <Footer />
+            <FooterGate>
+              <Footer />
+            </FooterGate>
             <Toaster position="top-center" />
           </StoreProvider>
         </AuthProvider>

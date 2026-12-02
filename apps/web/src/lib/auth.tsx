@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, type AuthUser } from "./api";
+import { clearTestUser, readTestUser } from "./testOtp";
 
 interface AuthValue {
   user: AuthUser | null;
@@ -24,8 +25,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(current);
       return current;
     } catch {
-      setUser(null);
-      return null;
+      // No server session: fall back to a browser-only test user from the testing OTP flow.
+      const testUser = readTestUser();
+      setUser(testUser);
+      return testUser;
     } finally {
       setLoading(false);
     }
@@ -36,6 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refresh]);
 
   const signOut = useCallback(async () => {
+    clearTestUser();
     try {
       await api.logout();
     } finally {

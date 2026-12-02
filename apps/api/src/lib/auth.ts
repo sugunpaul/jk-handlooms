@@ -16,7 +16,9 @@ export async function hashPassword(password: string): Promise<string> {
   return `scrypt:${salt.toString("hex")}:${key.toString("hex")}`;
 }
 
-export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+export async function verifyPassword(password: string, stored: string | null | undefined): Promise<boolean> {
+  // Mobile (OTP) accounts have no password.
+  if (!stored) return false;
   const [scheme, saltHex, keyHex] = stored.split(":");
   if (scheme !== "scrypt" || !saltHex || !keyHex) return false;
   const expected = Buffer.from(keyHex, "hex");
@@ -27,8 +29,13 @@ export async function verifyPassword(password: string, stored: string): Promise<
 export const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 export const createToken = () => randomBytes(32).toString("base64url");
 
-export function publicUser(user: { _id: unknown; email: string; fullName?: string | null }) {
-  return { id: String(user._id), email: user.email, fullName: user.fullName ?? "" };
+export function publicUser(user: {
+  _id: unknown;
+  email?: string | null;
+  fullName?: string | null;
+  phone?: string | null;
+}) {
+  return { id: String(user._id), email: user.email ?? "", fullName: user.fullName ?? "", phone: user.phone ?? null };
 }
 
 function readCookie(request: Request, name: string): string | undefined {

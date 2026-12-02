@@ -35,8 +35,19 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
 export interface AuthUser {
   id: string;
+  /** Empty for accounts created with a mobile number. */
   email: string;
   fullName: string;
+  /** E.164, e.g. +919876543210. Null for email-only accounts. */
+  phone?: string | null;
+}
+
+export interface OtpRequestResult {
+  ok: true;
+  expiresIn: number;
+  resendIn: number;
+  /** Only present while the API runs in OTP test mode (no SMS sent). */
+  testOtp?: string;
 }
 
 export interface OrderItemInput {
@@ -68,6 +79,16 @@ export const api = {
     apiFetch<{ user: AuthUser }>("/auth/register", {
       method: "POST",
       body: JSON.stringify({ fullName, email, password }),
+    }),
+  requestOtp: (countryCode: string, phone: string) =>
+    apiFetch<OtpRequestResult>("/auth/otp/request", {
+      method: "POST",
+      body: JSON.stringify({ countryCode, phone }),
+    }),
+  verifyOtp: (countryCode: string, phone: string, code: string) =>
+    apiFetch<{ user: AuthUser; isNew: boolean }>("/auth/otp/verify", {
+      method: "POST",
+      body: JSON.stringify({ countryCode, phone, code }),
     }),
   logout: () => apiFetch<{ ok: true }>("/auth/logout", { method: "POST" }),
   forgotPassword: (email: string) =>
