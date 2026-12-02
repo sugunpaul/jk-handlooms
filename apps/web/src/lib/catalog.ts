@@ -20,6 +20,8 @@ export interface Product {
   color: string;
   occasion: string;
   image: string;
+  /** Gallery shown in the product-card carousel; first entry is `image`. */
+  images: string[];
   description: string;
   bestseller?: boolean;
   newArrival?: boolean;
@@ -39,6 +41,11 @@ const names = [
   ["Ira Handwoven Organza Saree", 6800, "Organza", "Silk Organza", "Cream", "Occasion"],
 ] as const;
 
+// Placeholder gallery: rotate the editorial photos so each product starts with its own image.
+// Replace with real per-product photography when available.
+const gallery = [heroImage, collectionImage, artisanImage];
+const galleryFor = (index: number) => gallery.map((_, i) => gallery[(index + i) % gallery.length]!);
+
 export const products: Product[] = names.map(([name, price, weave, fabric, color, occasion], index) => ({
   id: `jk-${index + 1}`,
   name,
@@ -49,7 +56,8 @@ export const products: Product[] = names.map(([name, price, weave, fabric, color
   fabric,
   color,
   occasion,
-  image: index % 3 === 0 ? heroImage : index % 3 === 1 ? collectionImage : artisanImage,
+  image: galleryFor(index)[0]!,
+  images: galleryFor(index),
   description: `A considered ${weave} drape woven in ${fabric.toLowerCase()}, finished by hand for a graceful fall and lasting character.`,
   bestseller: index < 4,
   newArrival: index >= 3,

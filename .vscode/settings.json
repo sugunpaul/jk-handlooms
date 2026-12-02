@@ -1,0 +1,12 @@
+{
+  // Tailwind v4 syntax (@theme, @utility, @source, source(none)…) isn't plain CSS.
+  // Treat CSS files as Tailwind (needs the "Tailwind CSS IntelliSense" extension)
+  // and stop the built-in CSS linter flagging Tailwind at-rules.
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "css.lint.unknownAtRules": "ignore",
+  "editor.quickSuggestions": {
+    "strings": "on"
+  }
+}
