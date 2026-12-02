@@ -1,0 +1,6 @@
+node_modules/
+**/node_modules/
+apps/api/dist/
+apps/api/.env
+apps/web/.env.local
+*.tsbuildinfo

@@ -1,0 +1,17 @@
+{
+  "name": "jk-handlooms",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c blue,green \"npm run dev -w @jk-handlooms/web\" \"npm run dev -w @jk-handlooms/api\"",
+    "build": "npm run build -w @jk-handlooms/api && npm run build -w @jk-handlooms/web",
+    "lint": "npm run lint -w @jk-handlooms/web",
+    "typecheck": "npm run typecheck -w @jk-handlooms/api && npm run typecheck -w @jk-handlooms/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
