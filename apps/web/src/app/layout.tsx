@@ -1,16 +1,53 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "./globals.css";
+import { Header } from "@/components/store/Header";
+import { Footer } from "@/components/store/Footer";
+import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/lib/auth";
+import { StoreProvider } from "@/lib/store";
+import "../styles.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "JK Handlooms",
-  description: "A new home for timeless handloom craft.",
+  description: "Premium Indian handloom sarees, woven with tradition.",
+  authors: [{ name: "JK Handlooms" }],
+  openGraph: {
+    title: "JK Handlooms",
+    description: "Premium Indian handloom sarees, woven with tradition.",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+  icons: { icon: { url: "/favicon.png", type: "image/png" } },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- fonts are shared by every page via the root layout */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap"
+        />
+      </head>
+      <body>
+        <AuthProvider>
+          <StoreProvider>
+            <Header />
+            {children}
+            <Footer />
+            <Toaster position="top-center" />
+          </StoreProvider>
+        </AuthProvider>
+      </body>
     </html>
   );
 }
