@@ -1,6 +1,12 @@
 node_modules/
 **/node_modules/
 apps/api/dist/
-apps/api/.env
-apps/web/.env.local
 *.tsbuildinfo
+
+# Env files (secrets) — ignored everywhere; only the .env.example templates are committed
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example

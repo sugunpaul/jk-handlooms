@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
-// Express API origin. Browser requests to /api/* are proxied there so the
-// httpOnly session cookie stays first-party.
-const apiOrigin = process.env.API_ORIGIN ?? "http://localhost:4000";
+// Backend base URL (including /api), e.g. http://localhost:4000/api in dev or
+// https://api.yourdomain.com/api in prod. Browser requests to /api/* are proxied
+// there so the httpOnly session cookie stays first-party.
+const apiBaseUrl = (process.env.API_BASE_URL ?? "http://localhost:4000/api").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -16,7 +17,7 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }];
+    return [{ source: "/api/:path*", destination: `${apiBaseUrl}/:path*` }];
   },
 };
 

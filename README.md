@@ -26,7 +26,7 @@ npm run dev
 - API health endpoint: <http://localhost:4000/api/health>
 
 The web app proxies `/api/*` to the API (see `apps/web/next.config.ts`), so the session cookie is first-party.
-Set `API_ORIGIN` / `NEXT_PUBLIC_SITE_URL` for the web app if the defaults in `apps/web/.env.example` don't fit.
+Set `API_BASE_URL` (backend base URL including `/api`) / `NEXT_PUBLIC_SITE_URL` for the web app if the defaults in `apps/web/.env.example` don't fit.
 
 ## How it fits together
 
