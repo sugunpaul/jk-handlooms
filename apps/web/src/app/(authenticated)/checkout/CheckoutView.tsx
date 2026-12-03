@@ -176,7 +176,7 @@ export function CheckoutView() {
             <span className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-50 text-emerald-700">
               <Check size={28} strokeWidth={2} />
             </span>
-            <h1 className="mt-6 font-heading text-2xl font-bold sm:text-3xl">Order placed successfully</h1>
+            <h1 className="mt-6 font-heading text-xl font-bold sm:text-2xl">Order placed successfully</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Order <span className="font-medium text-foreground">#{orderId.slice(0, 8).toUpperCase()}</span>
             </p>
@@ -206,7 +206,7 @@ export function CheckoutView() {
             <span className="mx-auto grid size-16 place-items-center rounded-full bg-cream text-primary">
               <ShoppingBag size={26} strokeWidth={1.5} />
             </span>
-            <h1 className="mt-6 font-heading text-2xl font-bold">Your bag is empty</h1>
+            <h1 className="mt-6 font-heading text-xl font-bold">Your bag is empty</h1>
             <p className="mt-2 text-sm text-muted-foreground">Add a saree to your bag to check out.</p>
             <Link href="/shop" className={`${btnPrimary} mt-7`}>
               Explore Sarees
@@ -229,7 +229,7 @@ export function CheckoutView() {
             >
               <ArrowLeft size={15} /> Back to bag
             </Link>
-            <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Checkout</h1>
+            <h1 className="mt-2 font-heading text-2xl font-bold tracking-tight sm:text-[26px]">Checkout</h1>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
             <Lock size={12} /> Secure Checkout
@@ -297,7 +297,7 @@ export function CheckoutView() {
 
                   <div className="my-8 h-px bg-border" />
 
-                  <h3 className="font-heading text-base font-semibold">Shipping Method</h3>
+                  <h3 className="font-heading text-sm font-semibold">Shipping Method</h3>
                   <div className="mt-4 grid gap-3">
                     {deliveryOptions.map((d) => (
                       <RadioCard
@@ -385,13 +385,13 @@ export function CheckoutView() {
                   </div>
                 </div>
 
-                <h3 className="mt-8 font-heading text-base font-semibold">Items ({cart.reduce((n, i) => n + i.quantity, 0)})</h3>
+                <h3 className="mt-8 font-heading text-sm font-semibold">Items ({cart.reduce((n, i) => n + i.quantity, 0)})</h3>
                 <ul className="mt-3 divide-y divide-border rounded-lg border border-border">
                   {cart.map(({ product, quantity }) => (
                     <li key={product.slug} className="flex items-center gap-4 p-4">
                       <img src={product.image} alt="" className="aspect-[3/4] w-14 shrink-0 rounded-md object-cover" loading="lazy" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-heading text-sm font-semibold">{product.name}</p>
+                        <p className="truncate font-heading text-[13px] font-semibold">{product.name}</p>
                         <p className="mt-0.5 text-xs text-muted-foreground">
                           {product.weave} · Qty {quantity}
                         </p>
@@ -442,7 +442,7 @@ export function CheckoutView() {
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-heading text-sm font-semibold">{product.name}</p>
+                      <p className="truncate font-heading text-[13px] font-semibold">{product.name}</p>
                       <p className="mt-1 flex items-baseline gap-1.5 text-xs">
                         <span className="font-medium">{formatPrice(product.price)}</span>
                         {product.compareAtPrice && (
@@ -457,7 +457,7 @@ export function CheckoutView() {
 
               <PromoCode applied={promo} onApply={setPromo} />
 
-              <dl className="mt-5 space-y-3 border-t border-border pt-5 text-sm">
+              <dl className="mt-5 space-y-3 border-t border-border pt-5 text-[13px]">
                 <Row label="Subtotal" value={formatPrice(subtotal)} />
                 {discount > 0 && (
                   <Row label={`Discount (${promo})`} value={`−${formatPrice(discount)}`} className="text-emerald-700" />
@@ -466,8 +466,8 @@ export function CheckoutView() {
                 <Row label="Taxes" value="Included" muted />
               </dl>
               <div className="mt-4 flex items-baseline justify-between border-t border-border pt-4">
-                <span className="font-heading text-base font-bold">Total</span>
-                <span className="font-heading text-xl font-bold">{formatPrice(total)}</span>
+                <span className="font-heading text-sm font-bold">Total</span>
+                <span className="font-heading text-lg font-bold">{formatPrice(total)}</span>
               </div>
             </Card>
 
@@ -489,7 +489,7 @@ export function CheckoutView() {
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-xs text-muted-foreground">Total</p>
-            <p className="font-heading text-lg font-bold">{formatPrice(total)}</p>
+            <p className="font-heading text-base font-bold">{formatPrice(total)}</p>
           </div>
           {step > 0 && (
             <button type="button" onClick={() => go(step - 1)} className={`${btnOutline} !px-4`} aria-label="Back">
@@ -522,11 +522,11 @@ export function CheckoutView() {
  * ------------------------------------------------------------------------- */
 
 const btnPrimary =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-60";
 const btnOutline =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-input bg-card px-6 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-input bg-card px-5 text-[13px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary";
 const inputBase =
-  "h-12 w-full rounded-lg border border-input bg-background px-3.5 text-[15px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/10";
+  "h-11 w-full rounded-lg border border-input bg-background px-3.5 text-sm text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/10";
 const inputError = "border-destructive focus:border-destructive focus:ring-destructive/10";
 
 function inputProps(
@@ -546,7 +546,7 @@ function inputProps(
 
 function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8 ${className}`}>
+    <section className={`rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] sm:p-7 ${className}`}>
       {children}
     </section>
   );
@@ -554,9 +554,9 @@ function Card({ children, className = "" }: { children: ReactNode; className?: s
 
 function CardTitle({ icon: Icon, children, small }: { icon: LucideIcon; children: ReactNode; small?: boolean }) {
   return (
-    <h2 className={`flex items-center gap-3 font-heading font-bold ${small ? "text-lg" : "text-xl sm:text-2xl"}`}>
-      <span className={`grid shrink-0 place-items-center rounded-lg bg-cream text-primary ${small ? "size-9" : "size-10"}`}>
-        <Icon size={small ? 17 : 19} strokeWidth={1.8} />
+    <h2 className={`flex items-center gap-3 font-heading font-bold ${small ? "text-base" : "text-lg sm:text-xl"}`}>
+      <span className={`grid shrink-0 place-items-center rounded-lg bg-cream text-primary ${small ? "size-8" : "size-9"}`}>
+        <Icon size={small ? 15 : 17} strokeWidth={1.8} />
       </span>
       {children}
     </h2>
@@ -579,7 +579,7 @@ function Stepper({ step, onSelect }: { step: number; onSelect: (i: number) => vo
               className="flex items-center gap-2.5 disabled:cursor-default"
             >
               <span
-                className={`grid size-10 shrink-0 place-items-center rounded-full border-2 transition-colors ${
+                className={`grid size-9 shrink-0 place-items-center rounded-full border-2 transition-colors ${
                   active
                     ? "border-primary bg-primary text-primary-foreground ring-4 ring-primary/15"
                     : done
@@ -590,7 +590,7 @@ function Stepper({ step, onSelect }: { step: number; onSelect: (i: number) => vo
                 {done ? <Check size={17} strokeWidth={2.5} /> : <Icon size={17} strokeWidth={1.8} />}
               </span>
               <span
-                className={`hidden font-heading text-sm font-semibold sm:inline ${
+                className={`hidden font-heading text-[13px] font-semibold sm:inline ${
                   active || done ? "text-foreground" : "text-muted-foreground"
                 }`}
               >
@@ -628,7 +628,7 @@ function Field({
 }) {
   return (
     <label className={`block ${wide ? "sm:col-span-2" : ""}`}>
-      <span className="mb-2 flex items-center justify-between text-sm font-medium text-foreground">
+      <span className="mb-1.5 flex items-center justify-between text-[13px] font-medium text-foreground">
         <span>
           {label}
           {required && <span className="ml-0.5 text-destructive">*</span>}
@@ -679,22 +679,22 @@ function RadioCard({
         {checked && <span className="size-2.5 rounded-full bg-primary" />}
       </span>
       {Icon && (
-        <span className={`grid size-10 shrink-0 place-items-center rounded-lg ${checked ? "bg-primary text-primary-foreground" : "bg-cream text-primary"}`}>
+        <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${checked ? "bg-primary text-primary-foreground" : "bg-cream text-primary"}`}>
           <Icon size={18} strokeWidth={1.8} />
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block font-heading text-sm font-semibold">{title}</span>
+        <span className="block font-heading text-[13px] font-semibold">{title}</span>
         <span className="mt-0.5 block text-xs text-muted-foreground">{note}</span>
       </span>
-      {aside && <span className="shrink-0 text-sm font-semibold">{aside}</span>}
+      {aside && <span className="shrink-0 text-[13px] font-semibold">{aside}</span>}
     </label>
   );
 }
 
 function ReviewBlock({ title, onEdit, children }: { title: string; onEdit: () => void; children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-border bg-background p-4 text-sm leading-6 text-muted-foreground">
+    <div className="rounded-lg border border-border bg-background p-4 text-[13px] leading-6 text-muted-foreground">
       <div className="mb-2 flex items-center justify-between">
         <p className="font-heading text-xs font-semibold uppercase tracking-wider text-foreground">{title}</p>
         <button type="button" onClick={onEdit} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
@@ -756,9 +756,9 @@ function PromoCode({ applied, onApply }: { applied: string | null; onApply: (cod
           onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), apply())}
           placeholder="Promo code"
           aria-label="Promo code"
-          className={`${inputBase} h-11 uppercase placeholder:normal-case ${error ? inputError : ""}`}
+          className={`${inputBase} h-10 uppercase placeholder:normal-case ${error ? inputError : ""}`}
         />
-        <button type="button" onClick={apply} className={`${btnOutline} h-11 shrink-0 px-5`}>
+        <button type="button" onClick={apply} className={`${btnOutline} h-10 shrink-0 px-4`}>
           Apply
         </button>
       </div>
