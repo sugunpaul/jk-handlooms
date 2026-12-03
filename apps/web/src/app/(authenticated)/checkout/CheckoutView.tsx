@@ -107,6 +107,7 @@ export function CheckoutView() {
   const discount = promo ? Math.round((subtotal * (PROMO_CODES[promo] ?? 0)) / 100) : 0;
   const total = subtotal + shipping - discount;
   const paymentOption = paymentOptions.find((p) => p.id === payment)!;
+console.log(total);
 
   const go = (n: number) => {
     setStep(n);
